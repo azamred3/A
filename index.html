@@ -1,0 +1,153 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Our Little Moments</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--bg:#f2f2f7;--grp:#fff;--ln:#3c3c4333;--fg:#000;--sec:#3c3c4399;--tint:#007aff;--fill:#7676801f;--bar:#f9f9f9e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--grp:#1c1c1e;--ln:#54545899;--fg:#fff;--sec:#ebebf599;--tint:#0a84ff;--fill:#7676803d;--bar:#1c1c1ee6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--grp:#1c1c1e;--ln:#54545899;--fg:#fff;--sec:#ebebf599;--tint:#0a84ff;--fill:#7676803d;--bar:#1c1c1ee6;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:auto;padding:20px 20px 110px}
+.lt{font-size:34px;font-weight:700;margin:8px 0 2px;letter-spacing:-.3px;line-height:1.2}.sub{color:var(--sec);margin:0 0 20px}
+h3{font-size:13px;color:var(--sec);font-weight:500;margin:24px 16px 8px}
+button,input{font:inherit;color:inherit}
+input{background:var(--grp);border:0;border-radius:14px;padding:13px 16px;min-width:0;outline:none}
+.grp{background:var(--grp);border-radius:16px;overflow:hidden}.grp>*+*{border-top:.5px solid var(--ln)}.grp input{background:none;border-radius:0;width:100%}
+.row{display:flex;align-items:center;gap:12px;padding:13px 16px;width:100%;min-height:50px;background:none;border:0;text-align:start;cursor:pointer}div.row{cursor:default}
+.row .g{flex:1;min-width:0}.row small,.empty{color:var(--sec)}.row svg{color:var(--sec);width:18px;height:18px}.red{color:#ff453a;justify-content:center;font-weight:500}.empty{padding:22px;text-align:center}
+[data-v]{display:none}[data-v].on{display:block}
+.live{--c:#0a84ff;border-radius:28px;padding:20px;color:#fff;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 38%,#000));min-height:236px;display:flex;flex-direction:column;box-shadow:inset 0 1px 0 #ffffff33}
+.lh{display:flex;align-items:center;gap:10px}.av{width:34px;height:34px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-weight:600}.lh .g{flex:1;line-height:1.3}.lh b{display:block;font-weight:600}.lh small{opacity:.8;font-size:12.5px}
+.lb{margin-top:auto}.lb.pop{animation:pop .45s ease}.em{font-size:54px;line-height:1.15}.ll{font-size:28px;font-weight:700;line-height:1.25;margin-top:4px}.nt{opacity:.85;margin-top:2px}
+.rx{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.rx button,.ic{height:46px;border:0;border-radius:14px;background:var(--grp);font-size:22px;cursor:pointer;display:grid;place-items:center;color:var(--tint)}.rx button:active,.ic:active,.btn:active{transform:scale(.95)}
+.bar{display:flex;gap:8px}.bar input{flex:1}.ic{width:46px;flex:none}.ic.p{background:var(--tint);color:#fff}.lucide-send{transform:scaleX(-1)}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px;margin:0 0 14px}.seg button{flex:1;border:0;background:none;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer}.seg .on{background:var(--grp);box-shadow:0 1px 3px #0003}.row .seg{margin:0;width:190px}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:20;display:flex;background:var(--bar);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border-top:.5px solid var(--ln);padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 6px)}
+.tabs button{flex:1;border:0;background:none;color:var(--sec);display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:500;cursor:pointer}.tabs svg{width:24px;height:24px}.tabs .on{color:var(--tint)}
+input[type=color]{width:34px;height:34px;padding:0;border:0;background:none;border-radius:50%;appearance:none;-webkit-appearance:none}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}input[type=date]{background:var(--fill);padding:7px 10px;border-radius:10px;width:auto}
+.scr{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}.scr.o{display:flex}.scr>*{width:min(360px,100%)}
+.logo{width:76px;height:76px;border-radius:19px;background:linear-gradient(160deg,#4da3ff,#0a5bd6);display:grid;place-items:center;color:#fff;margin:0 auto 6px}.logo svg{width:36px;height:36px}.scr h1{margin:0;font-size:26px}.scr p{margin:0;color:var(--sec)}
+.btn{height:50px;border:0;border-radius:14px;background:var(--tint);color:#fff;font-weight:600;font-size:16px;cursor:pointer}.lnk{background:none;border:0;color:var(--tint);cursor:pointer;padding:6px}.err{color:#ff453a;font-size:13px;min-height:19px}.code{font-size:32px;font-weight:700;letter-spacing:4px;user-select:all}
+#sh{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:#0006}#sh.o{display:flex}
+#sh>div{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:14px 20px calc(env(safe-area-inset-bottom,0px) + 20px);animation:up .3s ease-out}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.sh-h b{font-size:17px;font-weight:600}
+.gd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.gd button{border:0;border-radius:14px;background:var(--grp);padding:12px 2px;display:grid;justify-items:center;gap:4px;font-size:12px;line-height:1.3;cursor:pointer}.gd b{font-size:28px;font-weight:400}.gd button:active{transform:scale(.94)}
+.wdv{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px}.wdv.o{display:flex}
+.wd{--c:#0a84ff;width:min(84vw,340px);aspect-ratio:1;border-radius:44px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 40%,#000));box-shadow:0 20px 50px #0004}
+.wd .ic2{width:56px;height:56px;border-radius:50%;background:#ffffff2e;display:grid;place-items:center;font-size:30px}.wd b{font-size:26px;display:block;line-height:1.3}.wd .s{font-size:18px;font-weight:600;opacity:.95}.wd small{font-size:13px;font-weight:500;opacity:.8}
+#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline:16px;margin:auto;max-width:360px;text-align:center;padding:13px 16px;border-radius:16px;background:var(--grp);box-shadow:0 8px 30px #0005;z-index:60;opacity:0;transform:translateY(-12px);transition:.3s;pointer-events:none}#toast.s{opacity:1;transform:none}
+#burst{position:fixed;inset:0;display:grid;place-items:center;font-size:110px;pointer-events:none;z-index:55}#burst span{animation:fl 1.2s ease-out forwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes fl{to{opacity:0;transform:translateY(-80px) scale(1.7)}}@keyframes up{from{transform:translateY(100%)}}
+</style></head><body>
+<div id="toast"></div><div id="burst"></div>
+<form class="scr" id="au"><div class="logo"><i data-lucide="heart"></i></div><h1>Our Little Moments</h1><p>مساحتكما الخاصة</p>
+<div class="grp"><input id="an" placeholder="الاسم"><input id="ae" type="email" dir="ltr" placeholder="البريد الإلكتروني" required><input id="ap" type="password" dir="ltr" minlength="6" placeholder="كلمة المرور" required></div>
+<div class="err" id="am"></div><button class="btn" id="ab">دخول</button><button type="button" class="lnk" id="at">إنشاء حساب جديد</button></form>
+<div class="scr" id="pr"><div class="logo"><i data-lucide="key-round"></i></div><h1>غرفتكما الخاصة</h1><p>أنشئ غرفة وأرسل الرمز، أو انضم برمز وصلك</p>
+<button class="btn" id="pc">إنشاء غرفة جديدة</button><div class="grp"><input id="pk" dir="ltr" placeholder="رمز الدعوة"></div><button class="btn" id="pj" style="background:var(--grp);color:var(--tint)">انضمام</button><div class="err" id="pm"></div><button class="lnk" id="plo">تسجيل الخروج</button></div>
+<div id="sh"><div><div class="sh-h"><b>حالتي الآن</b><button class="lnk" id="shx">إغلاق</button></div>
+<div class="grp"><input id="note" placeholder="أضف جملة قصيرة (اختياري)"><form id="cf" style="display:flex"><input id="cu" placeholder="أو اكتب حالة مخصصة" style="flex:1"><button class="lnk">إرسال</button></form></div><div class="gd" id="grid"></div></div></div>
+<main>
+<section data-v="home" class="on"><h1 class="lt">حالتنا</h1><p class="sub" id="sub"></p>
+<div class="live" id="pt"></div><div class="rx" id="rx"></div>
+<form class="bar" id="mg"><input id="mt" placeholder="اكتب رسالة قصيرة"><button type="button" class="ic" id="sur" title="مفاجأة"><i data-lucide="sparkles"></i></button><button class="ic p"><i data-lucide="send"></i></button></form>
+<h3>حالتي</h3><div class="grp"><button class="row" id="me"></button></div></section>
+<section data-v="mom"><h1 class="lt">لحظاتنا</h1><p class="sub">ما نريد أن نتذكره</p>
+<div class="seg" id="seg"><button data-s="m" class="on">لحظات</button><button data-s="i">رسائل</button><button data-s="a">السجل</button></div>
+<form class="bar" id="mf" style="margin-bottom:14px"><input id="mi" placeholder="أضف لحظة جديدة"><button class="ic p"><i data-lucide="plus"></i></button></form>
+<div class="grp" id="mom"></div><div class="grp" id="inb" hidden></div><div class="grp" id="arc" hidden></div></section>
+<section data-v="set"><h1 class="lt">الإعدادات</h1><p class="sub" id="nm"></p>
+<div class="grp"><label class="row"><span class="g">لون بطاقتي</span><input type="color" id="col"></label><label class="row"><span class="g">بداية علاقتنا</span><input type="date" id="sd" dir="ltr"></label><div class="row"><span class="g">رمز الغرفة</span><small id="code" dir="ltr"></small></div></div>
+<h3>المظهر</h3><div class="grp"><div class="row"><span class="g">النمط</span><div class="seg" id="thm"><button data-th="auto">تلقائي</button><button data-th="light">فاتح</button><button data-th="dark">داكن</button></div></div><button class="row" id="wdb"><span class="g">عرض الويدجت</span><i data-lucide="chevron-left"></i></button></div>
+<div class="grp" style="margin-top:24px"><button class="row red" id="lo">تسجيل الخروج</button></div></section>
+</main>
+<nav class="tabs"><button data-t="home" class="on"><i data-lucide="house"></i>الرئيسية</button><button data-t="mom"><i data-lucide="book-heart"></i>لحظاتنا</button><button data-t="set"><i data-lucide="settings"></i>الإعدادات</button></nav>
+<div class="wdv" id="wdv"><div class="wd" id="wd"></div><button class="lnk" id="wdx">إغلاق</button></div>
+<script>
+const SUPABASE_URL='https://qbuuoxqegfsyiihghtfo.supabase.co',SUPABASE_KEY='sb_publishable_VFWgxEB7RrKaE7vLwoUZ-g_XqnKWrdY';
+const ST=[['😴','نايم'],['🚗','طالع'],['🏠','بالبيت'],['🎮','ألعب'],['🍔','آكل'],['☕','أشرب قهوة'],['🚿','أتجهز'],['📚','مشغول'],['❤️','مشتاق لك'],['🥺','زعلان'],['😡','معصب'],['🫂','محتاج حضن'],['🥰','مبسوط'],['💭','أفكر فيك'],['🌙','أبي أنام'],['📞','أبي أكلمك'],['💌','أبي أقول لك شيء'],['🥹','محتاج اهتمامك'],['✨','أنت ببالي'],['😊','أنت السبب في ابتسامتي']];
+const SUR=['أنت أجمل شيء صار لي اليوم 💙','ابتسم، فيه أحد يحبك مرة 🥰','طلعت في بالي الحين ✨','لو أقدر أختصر المسافة لفعلت 🫂'];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rtf=new Intl.RelativeTimeFormat('ar',{numeric:'auto'});
+const ago=t=>{const s=(t-Date.now())/1e3,a=Math.abs(s);return a<60?'الآن':a<3600?rtf.format(Math.round(s/60),'minute'):a<86400?rtf.format(Math.round(s/3600),'hour'):rtf.format(Math.round(s/86400),'day')};
+let store;try{store=localStorage}catch(e){store={getItem(){},setItem(){}}}
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
+const th=v=>{const r=document.documentElement;v==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=v;store.setItem('olm-theme',v);$$('#thm button').forEach(b=>b.classList.toggle('on',b.dataset.th===v))};th(store.getItem('olm-theme')||'dark');
+$('#thm').onclick=e=>{const b=e.target.closest('button');if(b)th(b.dataset.th)};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('s'),4000);try{if(window.Notification&&Notification.permission==='granted')new Notification('Our Little Moments',{body:m})}catch(e){}};
+const burst=e=>{const b=$('#burst');b.innerHTML='<span>'+esc(e)+'</span>';setTimeout(()=>b.innerHTML='',1300)};
+const tab=t=>{$$('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===t));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));scrollTo(0,0)};
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
+const sg=s=>{$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$('#mf').hidden=$('#mom').hidden=s!=='m';$('#inb').hidden=s!=='i';$('#arc').hidden=s!=='a'};
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(b)sg(b.dataset.s)};
+const wdo=v=>{$('#wdv').classList.toggle('o',v);try{location.hash=v?'widget':''}catch(e){}};
+$('#wdb').onclick=()=>wdo(true);$('#wdx').onclick=()=>wdo(false);if(location.hash==='#widget')wdo(true);
+const sh=v=>$('#sh').classList.toggle('o',v);$('#me').onclick=()=>sh(true);$('#shx').onclick=()=>sh(false);$('#sh').onclick=e=>{if(e.target.id==='sh')sh(false)};
+$('#grid').innerHTML=ST.map(([e,l],i)=>`<button data-i="${i}"><b>${e}</b>${esc(l)}</button>`).join('');
+$('#rx').innerHTML=['❤️','🥹','🫂','😘','✨'].map(r=>`<button data-r="${r}">${r}</button>`).join('')+'<button id="miss" title="اشتقت لك"><i data-lucide="heart"></i></button>';
+$('#an').style.display='none';icons();
+(async()=>{
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let uid,cid,P={},S=[],I=[],M=[],C={},ready={},t0=Date.now(),sig={},up=false,live=0;
+const me=()=>P[uid],pt=()=>P[Object.keys(P).find(k=>k!==uid)];
+const who=id=>id===uid?'أنا':(P[id]?.name||'هي');
+const render=()=>{if(!ready.p)return;const m=me(),q=pt(),lm=S.find(s=>s.uid===uid),lq=S.find(s=>s.uid!==uid),on=q&&Date.now()-q.seen<100000,c=q?.color||'#0a84ff';
+ const days=C.start?Math.max(0,Math.floor((Date.now()-new Date(C.start))/864e5)):null;
+ $('#sub').textContent=days!==null?`${days} يوم معاً`:'حدّد تاريخ بدايتكما من الإعدادات';
+ const L=$('#pt'),isNew=sig.sid!==lq?.id;sig.sid=lq?.id;L.style.setProperty('--c',c);
+ L.innerHTML=`<div class="lh"><div class="av">${esc(q?.name?.[0]||'؟')}</div><div class="g"><b>${esc(q?.name||'بانتظار حبيبك…')}</b><small>${esc(q?(on?'متصل الآن':'آخر ظهور '+ago(q.seen)):'رمز الدعوة: '+(C.code||''))}</small></div><small>${lq?ago(lq.t):''}</small></div><div class="lb ${isNew?'pop':''}"><div class="em">${esc(lq?.emoji||'💤')}</div><div class="ll">${esc(lq?.label||'لا توجد حالة بعد')}</div>${lq?.note?`<div class="nt">${esc(lq.note)}</div>`:''}</div>`;
+ $('#me').innerHTML=`<span style="font-size:30px">${esc(lm?.emoji||'💭')}</span><div class="g"><b>${esc(lm?.label||'حدّث حالتك')}</b><br><small>${lm?ago(lm.t)+(lm.note?' · '+esc(lm.note):''):'اضغط لتختار حالتك'}</small></div><i data-lucide="chevron-left"></i>`;
+ const E='<div class="empty">لا شيء بعد</div>';
+ $('#mom').innerHTML=M.map(x=>`<div class="row"><div class="g">${esc(x.body)}<br><small>${esc(who(x.uid))} · ${ago(x.t)}</small></div></div>`).join('')||E;
+ $('#inb').innerHTML=I.map(x=>`<div class="row"><div class="g"><b>${esc(who(x.uid))}</b> ${esc(x.kind==='miss'?'اشتقت لك 💙':x.body)}</div><small>${ago(x.t)}</small></div>`).join('')||E;
+ $('#arc').innerHTML=S.map(x=>`<div class="row"><span style="font-size:26px">${esc(x.emoji)}</span><div class="g"><b>${esc(x.label)}</b><br><small>${esc(who(x.uid))}${x.note?' · '+esc(x.note):''}</small></div><small>${ago(x.t)}</small></div>`).join('')||E;
+ $('#nm').textContent=m?.name||'';$('#code').textContent=C.code||'';if($('#sd').value!==(C.start||''))$('#sd').value=C.start||'';
+ const W=$('#wd');W.style.setProperty('--c',c);W.innerHTML=`<div class="ic2">${esc(lq?.emoji||'💤')}</div><div><b>${esc(q?.name||'بانتظار حبيبك…')}</b><div class="s">${esc(lq?.label||'لا توجد حالة بعد')}</div></div><small>${lq?ago(lq.t):''}${on?' · متصل الآن':''}</small>`;icons()};
+const T=r=>({...r,uid:r.user_id,t:new Date(r.created_at).getTime()});
+const load=async()=>{
+ const {data:p}=await sb.from('profiles').select('*').eq('id',uid).single();
+ if(!p?.couple_id){$('#pr').classList.add('o');return}
+ $('#pr').classList.remove('o');cid=p.couple_id;
+ const q=(t,n)=>sb.from(t).select('*').order('id',{ascending:false}).limit(n);
+ const [o,c,s,i,m]=await Promise.all([sb.from('profiles').select('*'),sb.from('couples').select('*').single(),q('statuses',80),q('interactions',30),q('moments',30)]);
+ P={};(o.data||[]).forEach(r=>P[r.id]=({...r,seen:new Date(r.last_seen).getTime()}));
+ C={start:c.data?.start_date,code:c.data?.invite_code};S=(s.data||[]).map(T);I=(i.data||[]).map(T);M=(m.data||[]).map(T);
+ if(P[uid]?.color&&$('#col').value!==P[uid].color)$('#col').value=P[uid].color;ready.p=1;render();
+ if(!live){live=1;sb.channel('live').on('postgres_changes',{event:'*',schema:'public'},e=>{const n=e.new;
+  if(e.eventType==='INSERT'&&n?.user_id&&n.user_id!==uid){
+   if(e.table==='statuses')toast(`${P[n.user_id]?.name||''}: ${n.emoji} ${n.label}`);
+   if(e.table==='interactions'){toast(n.kind==='miss'?'اشتقت لك 💙':n.body);burst(n.kind==='reaction'?n.body:'💙')}
+   if(e.table==='moments')toast('لحظة جديدة: '+n.body)}
+  if(e.table!=='profiles'||e.eventType!=='UPDATE')load()}).subscribe();
+  const beat=()=>sb.from('profiles').update({last_seen:new Date().toISOString()}).eq('id',uid).then(()=>{});beat();
+  setInterval(()=>{beat();load()},45000);try{Notification.requestPermission()}catch(e){}}};
+const start=async()=>{const {data:{session}}=await sb.auth.getSession();
+ if(!session){$('#au').classList.add('o');return}
+ $('#au').classList.remove('o');uid=session.user.id;load()};
+$('#at').onclick=()=>{up=!up;$('#an').style.display=up?'':'none';$('#ab').textContent=up?'إنشاء حساب':'دخول';$('#at').textContent=up?'لدي حساب بالفعل':'إنشاء حساب جديد'};
+$('#au').onsubmit=async e=>{e.preventDefault();$('#am').textContent='';const em=$('#ae').value,pw=$('#ap').value;
+ const r=up?await sb.auth.signUp({email:em,password:pw,options:{data:{name:$('#an').value}}}):await sb.auth.signInWithPassword({email:em,password:pw});
+ if(r.error)$('#am').textContent=r.error.message;else if(up&&!r.data.session)$('#am').textContent='أكّد حسابك من رسالة البريد ثم سجّل الدخول';else start()};
+const pair=async(fn,a)=>{const {data,error}=await sb.rpc(fn,a);if(error){$('#pm').textContent=error.message;return}
+ if(fn!=='create_couple')return load();
+ $('#pr').innerHTML=`<div class="logo"><i data-lucide="check"></i></div><h1>تم إنشاء الغرفة</h1><p>أرسل هذا الرمز لحبيبتك لتنضم</p><div class="code" dir="ltr">${esc(data)}</div><button class="btn" id="en">دخول الغرفة</button><button class="lnk" id="cp">نسخ الرمز</button>`;icons();
+ $('#cp').onclick=()=>{try{navigator.clipboard.writeText(data);$('#cp').textContent='تم النسخ'}catch(e){}};$('#en').onclick=load};
+$('#pc').onclick=()=>pair('create_couple',{});$('#pj').onclick=()=>pair('join_couple',{code:$('#pk').value.trim()});
+const out=async()=>{await sb.auth.signOut();location.reload()};$('#lo').onclick=out;$('#plo').onclick=out;
+$('#col').onchange=e=>sb.from('profiles').update({color:e.target.value}).eq('id',uid).then(load);
+const setS=async(emoji,label)=>{sh(false);await sb.from('statuses').insert({couple_id:cid,emoji,label,note:$('#note').value.trim()||null});$('#note').value='';load()};
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(b)setS(...ST[b.dataset.i])};
+$('#cf').onsubmit=e=>{e.preventDefault();const v=$('#cu').value.trim();if(v){setS('💬',v);$('#cu').value=''}};
+const send=(kind,body)=>sb.from('interactions').insert({couple_id:cid,kind,body:body||null}).then(load);
+$('#rx').onclick=e=>{if(e.target.closest('#miss')){send('miss','');burst('💙');return}const r=e.target.closest('[data-r]');if(r){send('reaction',r.dataset.r);burst(r.dataset.r)}};
+$('#sur').onclick=()=>{send('surprise',SUR[Math.floor(Math.random()*SUR.length)]);burst('✨')};
+$('#mg').onsubmit=e=>{e.preventDefault();const v=$('#mt').value.trim();if(v){send('message',v);$('#mt').value=''}};
+$('#mf').onsubmit=e=>{e.preventDefault();const v=$('#mi').value.trim();if(v){sb.from('moments').insert({couple_id:cid,body:v}).then(load);$('#mi').value=''}};
+$('#sd').onchange=e=>sb.from('couples').update({start_date:e.target.value||null}).eq('id',cid).then(load);
+start();
+})();
+</script></body></html>
